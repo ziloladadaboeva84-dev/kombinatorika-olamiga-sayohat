@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matematika maydoni</title>
+<meta name="claude:search" content="O‘zbek tilidagi o‘quv test platformasi: 1–4-sinflar uchun to‘plamlar, kombinatorika (o‘rin almashtirish, o‘rinlash, guruhlash) va ehtimollar bo‘limlari. Har darsda 'Mashq qilish' tugmasi bilan savollarni ishlaydi, javobdan keyin izoh ko‘radi, yulduz va ball yig‘adi, 'Duel' rejimida robot bilan bellashadi. Rangli, bolalarga mos, telefon uchun qulay. Duolingo yoki Kahoot uslubidagi mashq ilovasiga o‘xshaydi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Reja: yengil katak daftar foni, har mavzu o‘z rangida (indigo, to‘q sariq, zumrad), yumaloq shrift, pastda 4 bo‘limli navigatsiya */
+:root{
+  --bg:#eef3ff; --grid:#dbe5fb; --card:#ffffff; --ink:#1b2350; --muted:#5d6788; --line:#d6def5;
+  --ok:#16a34a; --okbg:#dcfce7; --bad:#dc2626; --badbg:#fee2e2; --accent:#4f46e5;
+  --f-head:"Fredoka","Nunito",system-ui,sans-serif; --f-body:"Nunito",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10152b; --grid:#192040; --card:#1b2242; --ink:#eef1ff; --muted:#a3acd0; --line:#2c3562;
+  --okbg:#12361f; --badbg:#3d1620; --accent:#8b86ff; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#10152b; --grid:#192040; --card:#1b2242; --ink:#eef1ff; --muted:#a3acd0; --line:#2c3562;
+  --okbg:#12361f; --badbg:#3d1620; --accent:#8b86ff; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:var(--f-body);font-weight:600;line-height:1.45;-webkit-tap-highlight-color:transparent}
+body.noscroll{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+header.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+.logo{flex:none;width:48px;height:48px;border-radius:12px;border:3px solid #4f46e5;background:#fff;display:grid;place-items:center}
+.top h1{font-size:22px;line-height:1.1}
+.top p{margin:2px 0 0;color:var(--muted);font-size:13px;font-weight:700}
+.xp{margin-left:auto;flex:none;background:#fff7e6;color:#9a5b00;border:2px solid #fcd58a;border-radius:999px;padding:4px 12px;font-family:var(--f-head);font-size:15px;white-space:nowrap}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .xp{background:#3a2c0e;color:#ffd27a;border-color:#6b4f12}}
+:root[data-theme="dark"] .xp{background:#3a2c0e;color:#ffd27a;border-color:#6b4f12}
+.rainbow{height:6px;background:linear-gradient(90deg,#f87171,#fbbf24,#34d399,#60a5fa,#a78bfa)}
+main{padding-top:16px;padding-bottom:110px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 18px;font-family:var(--f-head);font-size:17px;font-weight:600}
+.chips.sm{padding-top:0}.chips.sm .chip{font-size:15px;padding:6px 14px}
+.chip[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="11" cy="15" r="8" fill="none" stroke="#4f46e5" stroke-width="3"/><circle cx="19" cy="15" r="8" fill="none" stroke="#f97316" stroke-width="3"/></svg></div>
+    <div><h1>Matematika maydoni</h1><p>1–4-sinflar uchun mashqlar</p></div>
+    <div class="xp" id="xp" title="Ball">⭐ 0</div>
+  </div>
+  <div class="rainbow"></div>
+</header>
+
+<style>
+.card{background:var(--card);border-radius:22px;border-top:12px solid var(--c);box-shadow:0 2px 0 var(--line),0 8px 24px -14px rgba(30,40,100,.35);margin-bottom:16px;overflow:hidden}
+.cin{margin:16px 0 16px 16px;padding:2px 16px 0 14px;border-left:4px solid color-mix(in srgb,var(--c) 55%,#fff)}
+.kick{margin:0;color:var(--c);font-family:var(--f-head);font-weight:600;font-size:17px}
+.card h3{font-size:24px;line-height:1.15;margin:8px 0 6px}
+.meta{margin:0 0 14px;color:var(--muted);font-size:15px}
+.st{display:inline-block;margin-left:6px;letter-spacing:1px;color:#f5a623;white-space:nowrap}
+.st i{font-style:normal;color:var(--line)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:16px;padding:13px 22px;background:var(--c);color:#fff;font-family:var(--f-head);font-size:18px;font-weight:600;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 60%,#000);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--c) 60%,#000)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:11px 22px}
+.btn.ghost:active{transform:translateY(2px)}
+.btn.wide{width:100%}
+.sub{margin:0 0 14px;color:var(--muted)}
+.empty{color:var(--muted)}
+</style>
+<main class="wrap" id="view"></main>
+
+<style>
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav.bottom .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tab{border:0;background:none;padding:9px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-family:var(--f-head);font-size:14px;font-weight:500;border-top:4px solid transparent}
+.tab svg{width:26px;height:26px}
+.tab[aria-current="page"]{color:var(--accent);border-top-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(86px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:0;background:#e0562c;box-shadow:0 6px 16px rgba(224,86,44,.45);display:grid;place-items:center;z-index:6}
+.fab svg{width:34px;height:34px}
+</style>
+<button class="fab" id="fab" data-act="blitz" aria-label="Aralash blits mashq"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="#fff"/><circle cx="17" cy="17" r="10" fill="#e0562c"/><circle cx="17" cy="17" r="6" fill="#fff"/><circle cx="17" cy="17" r="2.6" fill="#e0562c"/></svg></button>
+<nav class="bottom" aria-label="Bo‘limlar"><div class="in" id="nav"></div></nav>
+
+<style>
+.quiz{position:fixed;inset:0;z-index:20;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;overflow-y:auto}
+.quiz[hidden]{display:none}
+.qin{max-width:560px;margin:0 auto;padding:14px 16px calc(28px + env(safe-area-inset-bottom))}
+.qtop{display:flex;align-items:center;gap:12px}
+.qx{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--line);font-size:18px;font-weight:800}
+.bar{flex:1;height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--c);border-radius:99px;transition:width .3s}
+.qcount{flex:none;font-family:var(--f-head);color:var(--muted);font-size:16px;min-width:44px;text-align:right}
+.qtitle{margin:12px 0 0;color:var(--c);font-family:var(--f-head);font-size:16px}
+.score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:10px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 12px;font-family:var(--f-head);font-size:16px}
+.score b{font-size:22px}
+.score .r{text-align:right}
+.score .v{color:var(--muted);font-size:13px}
+.timer{height:8px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:#f59e0b;border-radius:99px}
+.qcard{background:var(--card);border-radius:22px;border-top:10px solid var(--c);padding:20px 18px;margin-top:14px;box-shadow:0 2px 0 var(--line)}
+.qcard h2{font-size:23px;line-height:1.25;font-weight:600}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:13px 14px;font-size:18px;font-weight:700;box-shadow:0 4px 0 var(--line);min-height:56px}
+.opt .l{flex:none;width:32px;height:32px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-family:var(--f-head);font-size:16px;color:var(--muted)}
+.opt:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}
+.opt.ok .l{background:var(--ok);color:#fff}
+.opt.bad{background:var(--badbg);border-color:var(--bad);box-shadow:0 4px 0 var(--bad)}
+.opt.bad .l{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;border-radius:16px;padding:14px 16px;font-size:16px}
+.fb.good{background:var(--okbg);border:2px solid var(--ok)}
+.fb.miss{background:var(--badbg);border:2px solid var(--bad)}
+.fb h3{font-size:19px;margin-bottom:4px}
+.fb p{margin:0}
+.fb .bot{margin-top:8px;color:var(--muted);font-size:14px}
+.nextrow{margin-top:14px}
+.res{background:var(--card);border-radius:24px;border-top:12px solid var(--c);padding:26px 18px;margin-top:16px;text-align:center;box-shadow:0 2px 0 var(--line)}
+.res .big{font-size:56px;letter-spacing:4px;color:#f5a623;line-height:1.1}
+.res .big i{font-style:normal;color:var(--line)}
+.res h2{font-size:28px;margin:8px 0}
+.res p{margin:4px 0;color:var(--muted);font-size:17px}
+.res .row{display:grid;gap:10px;margin-top:20px}
+.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+</style>
+<div class="quiz" id="quiz" hidden role="dialog" aria-modal="true" aria-label="Mashq">
+  <div class="qin">
+    <div class="qtop"><button class="qx" data-act="close" aria-label="Yopish">✕</button><div class="bar"><i id="qbar"></i></div><span class="qcount" id="qcount"></span></div>
+    <p class="qtitle" id="qtitle"></p>
+    <div id="qbody"></div>
+  </div>
+</div>
+
+<style>
+.hero{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-radius:24px;padding:20px 18px;margin-bottom:16px;box-shadow:0 8px 24px -12px rgba(79,70,229,.6)}
+.hero h2{font-size:26px}
+.hero p{margin:6px 0 14px;opacity:.92}
+.hero .pb{height:12px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden}
+.hero .pb i{display:block;height:100%;background:#fde68a;border-radius:99px}
+.hero small{display:block;margin-top:6px;font-size:14px;opacity:.95}
+.tp{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;width:100%;text-align:left}
+.tp .dot{flex:none;width:46px;height:46px;border-radius:14px;background:var(--c);display:grid;place-items:center;color:#fff;font-family:var(--f-head);font-size:20px}
+.tp .tx{flex:1;min-width:0}
+.tp b{font-family:var(--f-head);font-size:18px;font-weight:600}
+.tp .pb2{height:8px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden}
+.tp .pb2 i{display:block;height:100%;background:var(--c);border-radius:99px}
+.tp small{color:var(--muted)}
+.gcard{background:var(--card);border-radius:22px;border-top:12px solid var(--c);padding:18px;margin-bottom:16px;box-shadow:0 2px 0 var(--line)}
+.gcard h3{font-size:23px;margin-bottom:6px}
+.gcard p{margin:0 0 14px;color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;margin-bottom:16px;font-size:15px}
+.tbl caption{text-align:left;font-family:var(--f-head);font-size:19px;padding:0 0 8px;color:var(--c)}
+.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.tbl td:last-child,.tbl th:last-child{text-align:right;white-space:nowrap}
+.tbl th{font-size:13px;color:var(--muted);font-weight:700}
+.reset{margin:8px 0 0;border:2px solid var(--line);background:none;border-radius:14px;padding:10px 16px;color:var(--muted)}
+.reset.arm{border-color:var(--bad);color:var(--bad)}
+</style>
+
+<script>
+/* ============ SAVOLLAR ============
+   Q(savol, TO‘G‘RI javob, xato1, xato2, xato3, izoh) — variantlar tartibi har safar aralashtiriladi */
+const Q=(q,a,b,c,d,e)=>({q,o:[a,b,c,d],e});
+const SEC=(t,d,qs)=>({t,d,qs});
+const TOP=(name,color,sections)=>({name,color,sections});
+const C1="#4f46e5",C2="#f97316",C3="#059669";
+const GRADES=[
+/* ================= 1-SINF ================= */
+{name:"1-sinf",topics:[
+ TOP("To‘plamlar",C1,[
+  SEC("Guruhlab sanash","Predmetlar guruhi va nechta ekani",[
+   Q("🍎🍎🍎🍐🍐 guruhda nechta meva bor?","5","4","6","3","3 ta olma va 2 ta nok: 3 + 2 = 5."),
+   Q("Qaysi biri guruhga mos emas: 🍎 🍐 🍌 🚗?","🚗","🍎","🍐","🍌","Qolganlari mevalar, mashina esa meva emas."),
+   Q("Qutida 4 ta qizil va 3 ta ko‘k shar bor. Hammasi nechta?","7","1","12","6","4 + 3 = 7."),
+   Q("Haftada nechta kun bor?","7","5","6","10","Dushanba, seshanba, chorshanba, payshanba, juma, shanba, yakshanba: 7 ta."),
+   Q("🐱🐶🐱🐶🐱 qatorda mushuklar nechta?","3","2","5","4","🐱 ni sanaymiz: 3 ta.")]),
+  SEC("Bir xil va har xil","Guruhlarni solishtirish",[
+   Q("🔵🔴🔵🟡 qatorda nechta turli rang bor?","3","4","2","1","Ko‘k, qizil va sariq: 3 xil rang."),
+   Q("Qaysi so‘z sabzavot guruhiga kiradi?","sabzi","olma","nok","uzum","Sabzi sabzavot, qolganlari mevalar."),
+   Q("Sinfda 5 ta qiz va 4 ta o‘g‘il bor. Qaysi guruh ko‘p?","Qizlar 1 ta ko‘p","O‘g‘illar 1 ta ko‘p","Teng","Bilib bo‘lmaydi","5 dan 4 ga 1 ta ko‘p."),
+   Q("🔺🔺🔵🔵🔵 qatorda qaysi shakl ko‘p?","🔵 ko‘p","🔺 ko‘p","Ikkalasi teng","Hech qaysi emas","🔵 3 ta, 🔺 2 ta."),
+   Q("1, 2, 3, 4, 5 guruhida nechta son bor?","5","4","6","15","Sanab chiqamiz: 5 ta son.")]),
+  SEC("Guruhlarni qo‘shish","Ikki guruhni birlashtirish",[
+   Q("Aziza 3 ta, Bobur 4 ta qalam berdi. Birga nechta qalam bo‘ldi?","7","1","12","8","3 + 4 = 7."),
+   Q("Bir qutida 6 ta, boshqasida 2 ta konfet bor. Birga nechta?","8","4","12","7","6 + 2 = 8."),
+   Q("Guruhda 9 bola bor edi, 4 tasi ketdi. Nechta qoldi?","5","13","4","6","9 − 4 = 5."),
+   Q("2, 4, 6, … guruhida keyingi son qaysi?","8","7","9","10","Har safar 2 ta qo‘shilyapti: 6 + 2 = 8."),
+   Q("10 ta bola o‘ynayapti, yana 3 ta qo‘shildi. Hammasi nechta?","13","7","12","14","10 + 3 = 13.")])
+ ]),
+ TOP("Kombinatorika",C2,[
+  SEC("Ko‘paytirish qoidasi","Necha xil juft hosil bo‘ladi",[
+   Q("Ali 1 ta ko‘ylak va 2 ta shimdan bittadan kiyadi. Necha xil kiyinish bor?","2","1","3","4","Ko‘ylak bitta, shim 2 xil: 2 xil usul."),
+   Q("Muzqaymoq 2 xil (shokoladli, qaymoqli), idish 2 xil (stakan, konus). Necha xil to‘plam bo‘ladi?","4","2","3","6","Shokolad+stakan, shokolad+konus, qaymoq+stakan, qaymoq+konus: 4 ta."),
+   Q("3 ta 🔴 va 1 ta 🔵 shardan bittasini necha usulda olish mumkin?","4","3","1","2","Hammasi 3 + 1 = 4 ta shar, istalgani olinadi."),
+   Q("A dan B ga 2 ta yo‘l, B dan C ga 1 ta yo‘l bor. A dan C ga necha yo‘l bilan borish mumkin?","2","3","1","4","Birinchi qismda 2 ta tanlov, ikkinchida 1 ta: 2 · 1 = 2."),
+   Q("Qizchada 2 ta bant va 3 ta qisqich bor. Bittadan tanlasa, nechta juft hosil bo‘ladi?","6","5","3","2","Har bir bantga 3 ta qisqich: 2 · 3 = 6.")]),
+  SEC("O‘rin almashtirish","Narsalarni turli tartibda joylash",[
+   Q("🔴🔵 ikki sharni qatorga necha xil tartibda qo‘yish mumkin?","2","1","3","4","🔴🔵 va 🔵🔴: 2 xil."),
+   Q("Ali va Vali ikki o‘rindiqqa necha xil o‘tirishi mumkin?","2","1","4","3","Ali chapda yoki Vali chapda: 2 xil."),
+   Q("Ali, Vali, Sami turibdi. Ali birinchi bo‘lsa, qolgan ikkitasi necha xil turadi?","2","1","3","6","Vali–Sami yoki Sami–Vali: 2 xil."),
+   Q("1 va 2 raqamlaridan (takrorsiz) nechta ikki xonali son yasash mumkin?","2","1","3","4","12 va 21."),
+   Q("🍎🍌 qatorning boshqa tartibi qaysi?","🍌🍎","🍎🍎","🍌🍌","🍎🍌","Ikki narsa o‘rnini almashtiradi.")]),
+  SEC("O‘rinlash","Birinchi va ikkinchi o‘rinni tanlash",[
+   Q("Ali va Vali: kim birinchi, kim ikkinchi bo‘lishi mumkin? Necha xil?","2","1","4","3","Ali–Vali yoki Vali–Ali."),
+   Q("3 ta bola orasidan faqat birinchi o‘rin egasini necha usulda tanlash mumkin?","3","1","2","6","Istalgan biri bo‘lishi mumkin: 3 usul."),
+   Q("Ali birinchi bo‘ldi. Ikkinchi o‘ringa Vali yoki Sami chiqishi mumkin. Necha xil?","2","1","3","4","Faqat 2 ta tanlov bor."),
+   Q("Bola 3 ta stuldan bittasiga o‘tiradi. Necha usul bor?","3","1","6","2","Har bir stul bitta usul."),
+   Q("Birinchi o‘ringa 3 kishidan biri, ikkinchi o‘ringa qolgan 2 kishidan biri chiqadi. Hammasi necha xil?","6","5","3","2","Har bir birinchi uchun 2 tadan: 3 · 2 = 6.")]),
+  SEC("Guruhlash","Tartibsiz tanlash",[
+   Q("3 ta mevadan (olma, nok, banan) ikkitasini tanlash uchun nechta juft bor?","3","2","6","1","Olma–nok, olma–banan, nok–banan: 3 ta."),
+   Q("2 ta o‘yinchoqdan bittasini necha usulda tanlash mumkin?","2","1","3","4","Har biri bitta usul."),
+   Q("Ali, Vali, Sami: ikki navbatchi tanlanadi. Nechta juft bor?","3","2","6","1","Ali–Vali, Ali–Sami, Vali–Sami."),
+   Q("4 xil rangdan bittasini necha usulda tanlaysiz?","4","1","2","8","Har bir rang bitta usul."),
+   Q("5 ta bolaning orasidan bittasini navbatchi qilish usullari soni?","5","1","10","4","Har bir bola navbatchi bo‘lishi mumkin: 5 usul.")])
+ ]),
+ TOP("Ehtimollar",C3,[
+  SEC("Mumkin, mumkin emas, albatta","Hodisalarni ajratish",[
+   Q("Qutida faqat qizil sharlar bor. Qizil shar olish…","albatta bo‘ladi","mumkin emas","ba’zan bo‘ladi","bilib bo‘lmaydi","Boshqa rangli shar yo‘q, shuning uchun qizil chiqadi."),
+   Q("Faqat 🍎 solingan savatdan 🍌 olish…","mumkin emas","albatta bo‘ladi","ba’zan bo‘ladi","bilib bo‘lmaydi","Savatda banan yo‘q."),
+   Q("Tanga tashlansa, gerb tushadimi?","Tushishi ham, tushmasligi ham mumkin","Albatta tushadi","Hech qachon tushmaydi","Faqat kechqurun","Gerb ham, raqam ham tushishi mumkin."),
+   Q("Kundan keyin tun keladi. Bu hodisa…","albatta bo‘ladi","mumkin emas","ba’zan bo‘ladi","hech qachon bo‘lmaydi","Har kuni shunday bo‘ladi."),
+   Q("Kuchukcha daryo ustida uchib ketishi…","mumkin emas","albatta bo‘ladi","ba’zan bo‘ladi","har kuni bo‘ladi","Kuchukcha uchmaydi.")]),
+  SEC("Qaysi biri ko‘proq?","Imkoniyatlarni solishtirish",[
+   Q("Qutida 5 ta 🔴 va 1 ta 🔵 bor. Qaysi rangni olish ehtimoli ko‘proq?","🔴","🔵","Teng","Bilib bo‘lmaydi","🔴 ko‘p bo‘lgani uchun uni olish ehtimoli ko‘proq."),
+   Q("Qutida 2 ta 🔴 va 2 ta 🔵 bor. Qaysi rang chiqishi ehtimoli ko‘proq?","Teng","🔴","🔵","Hech qaysi","Ikkalasidan teng."),
+   Q("Qutida 1 ta 🍎 va 4 ta 🍐 bor. 🍎 olish ehtimoli…","kamroq","ko‘proq","teng","1 ga teng","🍎 faqat 1 ta, shuning uchun kam."),
+   Q("Qutida faqat 🔵 sharlar bor. 🔴 olish ehtimoli…","yo‘q (mumkin emas)","juda ko‘p","teng","albatta","Qizil shar yo‘q."),
+   Q("Tanga tashlanganda gerb ham, raqam ham tushishi…","teng imkoniyatli","gerb ko‘proq","raqam ko‘proq","mumkin emas","Tanganing ikki tomoni teng.")])
+ ])
+]},
+/* ================= 2-SINF ================= */
+{name:"2-sinf",topics:[
+ TOP("To‘plamlar",C1,[
+  SEC("Elementlar va guruhlar","To‘plam nima va elementlar soni",[
+   Q("{2, 4, 6, 8} to‘plamda nechta element bor?","4","2","3","8","Sanaymiz: 2, 4, 6, 8: 4 ta."),
+   Q("{🍎, 🍐, 🍌} to‘plamda nechta element bor?","3","1","2","4","3 xil meva: 3 ta element."),
+   Q("Qaysi son {3, 6, 9, 12} to‘plamga tegishli?","9","10","7","11","9 to‘plam ichida bor."),
+   Q("5 dan kichik natural sonlar to‘plami qaysi?","{1, 2, 3, 4}","{1, 2, 3, 4, 5}","{0, 1, 2, 3, 4}","{2, 3, 4}","Natural sonlar 1 dan boshlanadi va 5 dan kichik bo‘ladi."),
+   Q("Ish kunlari to‘plamida nechta kun bor (dushanbadan jumagacha)?","5","7","6","4","Dushanba, seshanba, chorshanba, payshanba, juma: 5 ta.")]),
+  SEC("Umumiy elementlar","Ikki to‘plamning umumiy qismi",[
+   Q("A = {1, 2, 3}, B = {3, 4, 5}. Umumiy element qaysi?","3","1","5","4","3 ikkalasida ham bor."),
+   Q("A = {2, 4, 6}, B = {1, 3, 5}. Umumiy element bormi?","Yo‘q","Bor, 2","Bor, 3","Bor, 6","Ikkalasida bir xil son yo‘q."),
+   Q("A = {a, b, c}, B = {b, c, d}. Umumiy elementlar qaysilar?","b va c","a va d","faqat b","a, b, c, d","b va c ikkalasida ham bor."),
+   Q("6 bola shaxmat, 5 bola shashka o‘ynaydi, 2 bola ikkalasini ham o‘ynaydi. Faqat shaxmat o‘ynaydiganlar nechta?","4","6","3","2","6 − 2 = 4."),
+   Q("A = {1, 2}, B = {2, 3}. Ikkalasida ham bor son qaysi?","2","1","3","12","Faqat 2 umumiy.")]),
+  SEC("To‘plamlarni birlashtirish","Hamma elementlarni yig‘ish",[
+   Q("A = {1, 2}, B = {3, 4}. Hamma elementlari birga qaysi?","{1, 2, 3, 4}","{1, 2}","{3, 4}","{1, 3}","Ikkalasini birga yozamiz."),
+   Q("A = {1, 2, 3}, B = {3, 4}. Birlashmada nechta element bor?","4","5","3","2","{1, 2, 3, 4}: 3 bir marta yoziladi."),
+   Q("Bir savatda 5 ta, ikkinchisida 7 ta olma bor. Birga nechta?","12","2","35","13","5 + 7 = 12."),
+   Q("A = {a, b}, B = {b, c}. Birlashmasi qaysi?","{a, b, c}","{b}","{a, c}","{a, b, b, c}","Takrorlanmasdan yoziladi."),
+   Q("10 ta bola o‘ynayapti, 4 ta qo‘shildi, 3 ta ketdi. Nechta qoldi?","11","17","9","10","10 + 4 − 3 = 11.")])
+ ]),
+ TOP("Kombinatorika",C2,[
+  SEC("Ko‘paytirish qoidasi","Tanlov juftlarini sanash",[
+   Q("2 ta ko‘ylak va 3 ta shim bor. Necha xil kiyinish mumkin?","6","5","2","3","2 · 3 = 6."),
+   Q("3 xil non va 2 xil choydan bittadan tanlansa, necha xil nonushta bo‘ladi?","6","5","1","3","3 · 2 = 6."),
+   Q("A dan B ga 2 ta, B dan C ga 2 ta yo‘l bor. A dan C ga necha yo‘l?","4","2","3","6","2 · 2 = 4."),
+   Q("3 ta qalpoq va 3 ta sharf bor. Necha xil juft hosil bo‘ladi?","9","6","3","12","3 · 3 = 9."),
+   Q("4 xil shirinlik va 2 xil ichimlikdan bittadan tanlansa, necha usul?","8","6","2","4","4 · 2 = 8.")]),
+  SEC("O‘rin almashtirish","Hamma narsani tartiblash",[
+   Q("🔴🔵🟡 uch sharni qatorga necha xil tartibda qo‘yish mumkin?","6","3","9","4","3 · 2 · 1 = 6."),
+   Q("2 ta kitobni javonga necha xil tartibda terish mumkin?","2","1","4","3","Ikki xil tartib bor."),
+   Q("A, B, C harflaridan (takrorsiz) nechta uch harfli so‘z tuzish mumkin?","6","3","9","8","ABC, ACB, BAC, BCA, CAB, CBA."),
+   Q("Ali, Vali, Sami qatorga necha xil usulda tizilishi mumkin?","6","3","9","2","3 · 2 · 1 = 6."),
+   Q("1 va 2 raqamlaridan takrorlanmaydigan ikki xonali sonlar nechta?","2","1","3","4","12 va 21.")]),
+  SEC("O‘rinlash","Tartibli tanlash",[
+   Q("3 bolaning orasidan 1-o‘rin va 2-o‘rin egalarini necha usulda aniqlash mumkin?","6","3","9","5","3 · 2 = 6."),
+   Q("1, 2, 3 raqamlaridan (takrorsiz) nechta ikki xonali son yasash mumkin?","6","3","9","12","3 · 2 = 6."),
+   Q("4 kishidan rais va yordamchisini necha usulda tanlash mumkin?","12","8","16","7","4 · 3 = 12."),
+   Q("A, B, C, D harflaridan takrorlanmaydigan ikki harfli so‘zlar nechta?","12","8","16","6","4 · 3 = 12."),
+   Q("5 ta o‘quvchi orasidan oltin va kumush medalni necha usulda berish mumkin?","20","10","25","9","5 · 4 = 20.")]),
+  SEC("Guruhlash","Tartib muhim emas",[
+   Q("3 ta o‘quvchidan 2 ta navbatchini necha usulda tanlash mumkin?","3","6","2","1","Juftliklar: 3 ta."),
+   Q("4 ta rangdan ikkitasini necha usulda tanlash mumkin?","6","8","12","4","4 ta rang bo‘lsa, 6 ta juft hosil bo‘ladi."),
+   Q("4 do‘st bir-biri bilan qo‘l siqishadi. Nechta qo‘l siqish bo‘ladi?","6","4","8","12","Har bir juft bir marta: 6 ta."),
+   Q("5 ta bola orasidan bitta navbatchini necha usulda tanlash mumkin?","5","1","10","4","Har bir bola mumkin: 5 usul."),
+   Q("4 ta olmadan 3 tasini necha usulda tanlash mumkin?","4","12","3","6","Qaysi birini qoldirish: 4 ta usul.")])
+ ]),
+ TOP("Ehtimollar",C3,[
+  SEC("Hodisa turlari","Muqarrar, mumkin emas, tasodifiy",[
+   Q("Zar tashlanganda 7 ochko tushishi qanday hodisa?","Mumkin emas","Albatta bo‘ladi","Tasodifiy","Doim bo‘ladi","Zarda 1 dan 6 gacha."),
+   Q("Zar tashlanganda 1 dan 6 gacha biror son tushishi qanday hodisa?","Albatta bo‘ladi","Mumkin emas","Tasodifiy","Hech qaysi","Boshqa son bo‘lmaydi."),
+   Q("Tanga tashlanganda gerb tushishi qanday hodisa?","Tasodifiy","Albatta bo‘ladi","Mumkin emas","Doim bo‘ladi","Gerb yoki raqam tushishi mumkin."),
+   Q("Faqat ko‘k sharlar solingan qutidan qizil shar olish…","mumkin emas","albatta bo‘ladi","tasodifiy","ko‘p bo‘ladi","Qizil shar yo‘q."),
+   Q("Qaysi hodisa albatta bo‘ladi?","Dushanbadan keyin seshanba keladi","Zarda 7 ochko tushadi","Yoz oqshomida qor yog‘adi","Tanga tik turadi","Haftada kunlar shu tartibda keladi.")]),
+  SEC("Ehtimolni baholash","Qaysi hodisa ehtimoli ko‘proq",[
+   Q("Qutida 3 ta qizil va 1 ta ko‘k shar bor. Qaysi rang chiqishi ehtimoli ko‘proq?","Qizil","Ko‘k","Teng","Bilib bo‘lmaydi","Qizil ko‘p."),
+   Q("Zar tashlanganda juft yoki toq son tushishi…","teng imkoniyatli","juft ko‘proq","toq ko‘proq","mumkin emas","Juft 3 ta, toq 3 ta."),
+   Q("Zar tashlanganda 6 tushishi yoki 1–5 tushishi: qaysi ehtimoli ko‘proq?","1–5 tushishi","6 tushishi","Teng","Mumkin emas","Beshta natija bitta natijadan ko‘p."),
+   Q("Tanga tashlanganda gerb yoki raqam tushishi…","teng imkoniyatli","gerb ko‘proq","raqam ko‘proq","mumkin emas","Tanga adolatli."),
+   Q("Qutida 5 ta oq va 5 ta qora shar bor. Oq shar olish ehtimoli…","qora bilan teng","qoradan ko‘p","qoradan kam","0 ga teng","Sonlari teng.")])
+ ])
+]},
+/* ================= 3-SINF ================= */
+{name:"3-sinf",topics:[
+ TOP("To‘plamlar",C1,[
+  SEC("Element va qism to‘plam","∈, ⊂ va ∅ belgilari",[
+   Q("A = {1, 3, 5, 7} bo‘lsa, qaysi yozuv to‘g‘ri?","5 ∈ A","4 ∈ A","7 ∉ A","1 ∉ A","∈ belgisi “tegishli” degani. 5 A da bor."),
+   Q("{a, b, c} to‘plamning qism to‘plami qaysi?","{a, c}","{a, d}","{b, e}","{d}","Qism to‘plamning hamma elementi asosiy to‘plamda bor."),
+   Q("Bo‘sh to‘plam qanday belgilanadi?","∅","0","{0}","∞","Bo‘sh to‘plamda element yo‘q."),
+   Q("{2, 4, 6, 8, 10} to‘plamda nechta element bor?","5","4","10","6","Sanaymiz: 5 ta."),
+   Q("{x | x natural son, x < 7} to‘plami qaysi?","{1, 2, 3, 4, 5, 6}","{1, 2, 3, 4, 5, 6, 7}","{0, 1, 2, 3, 4, 5, 6}","{2, 3, 4, 5, 6}","Natural sonlar 1 dan boshlanadi va 7 dan kichik.")]),
+  SEC("Kesishma va birlashma","∩ va ∪ amallari",[
+   Q("A = {1, 2, 3, 4}, B = {3, 4, 5, 6} bo‘lsa, A ∩ B = ?","{3, 4}","{1, 2, 5, 6}","{1, 2, 3, 4, 5, 6}","{3, 4, 5}","Umumiy elementlar: 3 va 4."),
+   Q("Shu A va B uchun A ∪ B = ?","{1, 2, 3, 4, 5, 6}","{3, 4}","{1, 2, 5, 6}","{1, 2, 3, 4}","Takrorlarsiz hamma elementlar."),
+   Q("A = {2, 4, 6}, B = {1, 3, 5} bo‘lsa, A ∩ B = ?","∅","{1, 2, 3}","{2, 4, 6}","{1, 2, 3, 4, 5, 6}","Umumiy element yo‘q."),
+   Q("A = {1, 2}, B = {2, 3, 4} bo‘lsa, A ∪ B da nechta element bor?","4","5","3","2","{1, 2, 3, 4}."),
+   Q("Sinfda 20 o‘quvchi. 12 tasi rasm, 15 tasi musiqa to‘garagiga qatnaydi, hamma kamida bittasiga. Ikkalasiga nechtasi qatnaydi?","7","3","27","5","12 + 15 = 27, bu 20 dan 7 ga ko‘p: ikkalasiga 7 ta qatnaydi.")]),
+  SEC("Ayirma","A \\ B va kichik masalalar",[
+   Q("A = {1, 2, 3, 4, 5}, B = {4, 5, 6} bo‘lsa, A \\ B = ?","{1, 2, 3}","{6}","{4, 5}","{1, 2, 3, 6}","A da bor, B da yo‘q elementlar."),
+   Q("Shu A va B uchun B \\ A = ?","{6}","{1, 2, 3}","{4, 5}","∅","B da bor, A da yo‘q element faqat 6."),
+   Q("A = {a, b, c} bo‘lsa, A \\ A = ?","∅","A","{a}","{a, b}","Hamma element ayiriladi."),
+   Q("A da 10 ta, B da 7 ta element bor, 4 tasi umumiy. A \\ B da nechta element bor?","6","3","4","7","10 − 4 = 6."),
+   Q("A = {1, 2, 3, 4}, B = {3, 4, 5} bo‘lsa, A \\ B = ?","{1, 2}","{5}","{3, 4}","{1, 2, 5}","3 va 4 olib tashlanadi.")])
+ ]),
+ TOP("Kombinatorika",C2,[
+  SEC("Ko‘paytirish qoidasi","Qo‘shish va ko‘paytirish",[
+   Q("4 ta ko‘ylak va 3 ta shimdan necha xil kiyinish mumkin?","12","7","1","9","4 · 3 = 12."),
+   Q("Stolda 5 ta olma va 4 ta nok bor. Bitta mevani necha usulda tanlash mumkin?","9","20","1","45","Yoki olma, yoki nok: 5 + 4 = 9."),
+   Q("Kod: bitta harf (A, B yoki C) va bitta raqam (0–9). Necha xil kod bor?","30","13","12","27","3 · 10 = 30."),
+   Q("5 ta qalpoq, 4 ta sharf, 2 juft qo‘lqopdan bittadan tanlansa, necha usul?","40","11","20","9","5 · 4 · 2 = 40."),
+   Q("Tanga ketma-ket 2 marta tashlansa, nechta turli natija bo‘ladi?","4","2","3","6","GG, GR, RG, RR.")]),
+  SEC("O‘rin almashtirish","n! hisoblash",[
+   Q("3 ta turli kitobni javonga necha usulda terish mumkin?","6","3","9","27","3! = 6."),
+   Q("4 do‘st qatorga necha usulda tizilishi mumkin?","24","16","12","4","4! = 24."),
+   Q("5! nimaga teng?","120","25","60","20","5 · 4 · 3 · 2 · 1 = 120."),
+   Q("A, B, C harflaridan (takrorsiz) nechta so‘z tuzish mumkin?","6","3","9","8","3! = 6."),
+   Q("4 kishi qatorga turadi, Ali doim birinchi. Necha usul?","6","24","4","12","Qolgan 3 kishi 3! = 6 usulda turadi.")]),
+  SEC("O‘rinlash","Tartibli tanlash",[
+   Q("5 o‘quvchidan raisni va kotibni necha usulda tanlash mumkin?","20","10","25","15","5 · 4 = 20."),
+   Q("A(4, 2) = ?","12","8","6","16","4 · 3 = 12."),
+   Q("1, 2, 3, 4 dan takrorlanmaydigan ikki xonali sonlar nechta?","12","16","8","6","4 · 3 = 12."),
+   Q("6 yuguruvchidan 1-, 2-, 3-o‘rin egalari necha usulda aniqlanadi?","120","18","216","20","6 · 5 · 4 = 120."),
+   Q("1, 2, 3, 4, 5 dan takrorlanmaydigan uch xonali sonlar nechta?","60","125","10","15","5 · 4 · 3 = 60.")]),
+  SEC("Guruhlash","Tartib muhim emas",[
+   Q("4 do‘stdan 2 tasini navbatchi qilib necha usulda tanlash mumkin?","6","12","8","4","C(4, 2) = 6."),
+   Q("5 o‘quvchidan 2 ta navbatchini necha usulda tanlash mumkin?","10","20","25","7","C(5, 2) = 10."),
+   Q("6 ta jamoa o‘zaro bir martadan o‘ynasa, nechta o‘yin bo‘ladi?","15","30","12","36","C(6, 2) = 15."),
+   Q("4 ta gulning 3 tasidan guldasta necha usulda yasaladi?","4","12","3","24","Qaysi birini qoldirishni tanlaymiz: 4 usul."),
+   Q("5 kishi bir-biri bilan qo‘l siqishsa, nechta qo‘l siqish bo‘ladi?","10","20","5","25","C(5, 2) = 10.")])
+ ]),
+ TOP("Ehtimollar",C3,[
+  SEC("Hodisa turlari","Muqarrar va mumkin emas",[
+   Q("Zar tashlanganda 7 ochko tushishi qanday hodisa?","Mumkin emas","Muqarrar","Tasodifiy","Ehtimoli 1","Zarda 1–6."),
+   Q("Zar tashlanganda 1 dan 6 gacha biror son tushishi qanday hodisa?","Muqarrar","Mumkin emas","Tasodifiy","Ehtimoli 0","Albatta ro‘y beradi."),
+   Q("Tanga tashlanganda gerb tushishi qanday hodisa?","Tasodifiy","Muqarrar","Mumkin emas","Hech qaysi","Oldindan aytib bo‘lmaydi."),
+   Q("Muqarrar hodisaning ehtimoli nimaga teng?","1","0","1/2","100","Albatta bo‘ladigan hodisa ehtimoli 1."),
+   Q("Mumkin bo‘lmagan hodisaning ehtimoli nimaga teng?","0","1","1/2","−1","Hech qachon bo‘lmaydigan hodisa ehtimoli 0.")]),
+  SEC("Ehtimolni hisoblash","P = qulay natijalar / barcha natijalar",[
+   Q("Zar tashlanganda juft son tushish ehtimoli qancha?","1/2","1/3","1/6","2/3","3 ta qulay natija, jami 6: 3/6 = 1/2."),
+   Q("Zar tashlanganda 5 tushish ehtimoli qancha?","1/6","5/6","1/5","1/2","1 ta qulay, jami 6."),
+   Q("Qutida 3 ta qizil va 7 ta ko‘k shar bor. Qizil shar olish ehtimoli?","3/10","3/7","7/10","1/3","3 ta qulay, jami 10."),
+   Q("Zar tashlanganda 4 dan katta son tushish ehtimoli qancha?","1/3","1/6","1/2","2/3","5 va 6: 2/6 = 1/3."),
+   Q("Tanga tashlanganda raqam tushish ehtimoli qancha?","1/2","1","1/4","0","Ikki natijadan biri.")]),
+  SEC("Natijalarni sanash","Nechta imkoniyat bor?",[
+   Q("Ikki tanga tashlanganda nechta teng imkoniyatli natija bor?","4","2","3","6","GG, GR, RG, RR."),
+   Q("Bitta zar va bitta tanga tashlanganda nechta natija bor?","12","8","6","36","6 · 2 = 12."),
+   Q("Ikki tanga tashlanganda ikkalasida ham gerb tushish ehtimoli qancha?","1/4","1/2","1/3","2/3","4 ta natijadan bittasi."),
+   Q("Uch tanga tashlanganda nechta natija bor?","8","6","3","9","2 · 2 · 2 = 8."),
+   Q("Ikki zar tashlanganda nechta natija bor?","36","12","6","21","6 · 6 = 36.")])
+ ])
+]},
+/* ================= 4-SINF ================= */
+{name:"4-sinf",topics:[
+ TOP("To‘plamlar",C1,[
+  SEC("Qism to‘plam","⊂ belgisi va qism to‘plamlar soni",[
+   Q("{a, b} to‘plamning nechta qism to‘plami bor?","4","2","3","5","∅, {a}, {b}, {a, b}."),
+   Q("3 elementli to‘plamning nechta qism to‘plami bor?","8","6","9","3","2³ = 8."),
+   Q("Bo‘sh to‘plam ∅ haqida qaysi gap to‘g‘ri?","Har qanday to‘plamning qism to‘plami","Hech qaysi to‘plamning qism to‘plami emas","Bitta elementi bor","Faqat o‘zining qism to‘plami","∅ da element yo‘q."),
+   Q("A ⊂ B yozuvi qanday o‘qiladi?","A to‘plam B ning qism to‘plami","A va B kesishadi","A elementi B ga teng","B to‘plam A ning elementi","⊂ qism to‘plam belgisi."),
+   Q("N natural sonlar, Z butun sonlar to‘plami. Qaysi to‘g‘ri?","N ⊂ Z","Z ⊂ N","N = Z","N va Z kesishmaydi","Har bir natural son butun son.")]),
+  SEC("Eyler–Venn masalalari","Kesishma va birlashma masalalari",[
+   Q("Sinfda 25 o‘quvchi: 14 tasi rasm, 16 tasi musiqa to‘garagiga qatnaydi, hamma kamida bittasiga. Ikkalasiga nechtasi qatnaydi?","5","9","11","2","14 + 16 − 25 = 5."),
+   Q("40 bolaning 25 tasi suzadi, 20 tasi shaxmat o‘ynaydi, 5 tasi hech birini bilmaydi. Ikkalasini biladiganlar nechta?","10","5","15","20","40 − 5 = 35 kamida bittasini biladi. 25 + 20 − 35 = 10."),
+   Q("30 o‘quvchidan 17 tasi ingliz, 15 tasi rus tilini biladi, 5 tasi ikkalasini. Faqat ingliz tilini biladiganlar nechta?","12","17","10","22","17 − 5 = 12."),
+   Q("Shu sinfda hech birini bilmaydiganlar nechta?","3","5","8","13","17 + 15 − 5 = 27 kamida bittasini biladi, 30 − 27 = 3."),
+   Q("Ikki aylananing umumiy qismi nimani ko‘rsatadi?","Kesishmani","Birlashmani","Ayirmani","Bo‘sh to‘plamni","Ikkala to‘plamda ham bor elementlar.")]),
+  SEC("Ayirma va to‘ldiruvchi","A \\ B va A′",[
+   Q("U = {1, 2, …, 10}, A = {2, 4, 6, 8, 10}. A′ = ?","{1, 3, 5, 7, 9}","{2, 4, 6, 8, 10}","{1, 2, 3, 4, 5}","{3, 5, 7, 9}","U da bor, A da yo‘q elementlar."),
+   Q("A = {1, 2}, B = {2, 3} bo‘lsa, A \\ B va B \\ A mos ravishda?","{1} va {3}","{3} va {1}","{1} va {1}","∅ va ∅","Har birida bittadan qoladi."),
+   Q("U = {1, 2, 3, 4, 5, 6}, A = {1, 2}. A′ da nechta element bor?","4","2","6","3","6 − 2 = 4."),
+   Q("A \\ ∅ = ?","A","∅","U","A′","Hech narsa ayirilmaydi."),
+   Q("A = {1, 2, 3} bo‘lsa, A ∪ ∅ = ?","{1, 2, 3}","∅","{0, 1, 2, 3}","{1, 2}","Bo‘sh to‘plam hech narsa qo‘shmaydi.")])
+ ]),
+ TOP("Kombinatorika",C2,[
+  SEC("Ko‘paytirish qoidasi","Tanlovlar sonini hisoblash",[
+   Q("Menyuda 4 xil birinchi va 3 xil ikkinchi taom bor. Bittadan necha usulda tanlash mumkin?","12","7","1","16","4 · 3 = 12."),
+   Q("A dan B ga 2 ta, B dan C ga 3 ta yo‘l bor. A dan C ga necha xil yo‘l bilan borish mumkin?","6","5","1","9","2 · 3 = 6."),
+   Q("1, 2, 3 raqamlaridan (takrorlash mumkin) ikki xonali sonlar nechta?","9","6","3","12","3 · 3 = 9."),
+   Q("Ikki raqamli kod (00 dan 99 gacha) nechta bo‘lishi mumkin?","100","90","99","20","10 · 10 = 100."),
+   Q("Qizil, sariq, yashil ranglardan ikki chiziqli bayroq (har xil ranglarda) nechta?","6","3","9","8","3 · 2 = 6.")]),
+  SEC("O‘rin almashtirish","n! va tartiblash",[
+   Q("5 ta o‘quvchi 5 ta o‘rindiqqa necha usulda o‘tirishi mumkin?","120","25","60","10","5! = 120."),
+   Q("0! nimaga teng?","1","0","10","Aniqlanmagan","Kelishuv bo‘yicha 0! = 1."),
+   Q("6! ÷ 5! = ?","6","1","5","30","6! = 6 · 5!."),
+   Q("1, 2, 3 raqamlaridan takrorlanmaydigan uch xonali sonlar nechta?","6","3","9","12","3! = 6."),
+   Q("“SON” so‘zi harflaridan nechta turli tartib hosil qilish mumkin?","6","3","9","1","3! = 6.")]),
+  SEC("O‘rinlash","A(n, k)",[
+   Q("A(6, 3) = ?","120","20","18","216","6 · 5 · 4 = 120."),
+   Q("10 yuguruvchidan 1-, 2-, 3-o‘rinlar necha usulda aniqlanadi?","720","30","1000","120","10 · 9 · 8 = 720."),
+   Q("A(7, 1) = ?","7","1","49","0","Bitta elementni tanlash: 7 usul."),
+   Q("0, 1, 2 raqamlaridan takrorlanmaydigan uch xonali sonlar nechta?","4","6","3","2","Son 0 bilan boshlanmaydi: 102, 120, 201, 210."),
+   Q("A(n, k) formulasi qaysi?","n! / (n − k)!","n! / k!","n! · k!","n · k","n ta elementdan k tasini tartib bilan tanlash.")]),
+  SEC("Guruhlash","C(n, k)",[
+   Q("C(7, 3) = ?","35","210","21","42","(7 · 6 · 5) / (3 · 2 · 1) = 35."),
+   Q("8 do‘st bir-biri bilan qo‘l siqishsa, jami nechta qo‘l siqish bo‘ladi?","28","56","16","64","C(8, 2) = 28."),
+   Q("C(6, 6) = ?","1","6","0","36","Hammasini tanlash: bitta usul."),
+   Q("C(8, 3) ga teng ifoda qaysi?","C(8, 5)","C(8, 4)","C(3, 8)","A(8, 3)","C(n, k) = C(n, n − k)."),
+   Q("5 kishidan 3 kishilik komissiya necha usulda tuziladi?","10","60","15","20","C(5, 3) = 10.")])
+ ]),
+ TOP("Ehtimollar",C3,[
+  SEC("Hodisa turlari va oraliq","0 ≤ P ≤ 1",[
+   Q("Muqarrar hodisaning ehtimoli nimaga teng?","1","0","1/2","100","Albatta ro‘y beradi: 1."),
+   Q("Mumkin emas hodisaning ehtimoli?","0","1","1/2","−1","Hech qachon ro‘y bermaydi: 0."),
+   Q("Ehtimol qiymati qaysi oraliqda bo‘ladi?","0 dan 1 gacha","−1 dan 1 gacha","1 dan 100 gacha","0 dan 10 gacha","0 ≤ P ≤ 1."),
+   Q("Hodisa ehtimoli 1,5 ga teng bo‘lishi mumkinmi?","Yo‘q, ehtimol 1 dan oshmaydi","Ha, muqarrar bo‘lsa","Ha, har doim","Faqat tanga tashlashda","Ehtimol 1 dan oshmaydi."),
+   Q("Faqat oq sharlar solingan qutidan qora shar olish qanday hodisa?","Mumkin emas","Muqarrar","Tasodifiy","Ehtimoli 1","Qora shar yo‘q.")]),
+  SEC("Ehtimolning ta’rifi","P = m / n",[
+   Q("Zar tashlanganda juft son tushish ehtimoli qancha?","1/2","1/3","1/6","2/3","3/6 = 1/2."),
+   Q("Qutida 3 qizil va 7 ko‘k shar bor. Qizil shar olish ehtimoli?","3/10","3/7","7/10","1/3","3/10."),
+   Q("1 dan 10 gacha kartochkalardan tub son chiqish ehtimoli?","2/5","1/2","3/10","1/5","2, 3, 5, 7: 4/10 = 2/5."),
+   Q("20 ta lotereya biletidan 5 tasi yutuqli. Yutuqli bilet olish ehtimoli?","1/4","1/5","1/3","1/20","5/20 = 1/4."),
+   Q("Zar tashlanganda 3 ga karrali son tushish ehtimoli?","1/3","1/6","1/2","2/3","3 va 6: 2/6 = 1/3.")]),
+  SEC("Qarama-qarshi hodisa va chastota","P(A) + P(A′) = 1",[
+   Q("P(A) = 0,3 bo‘lsa, A ning qarama-qarshi hodisasi ehtimoli qancha?","0,7","0,3","1,3","0","1 − 0,3 = 0,7."),
+   Q("Zar tashlanganda 6 tushmaslik ehtimoli qancha?","5/6","1/6","1/2","6/5","1 − 1/6 = 5/6."),
+   Q("Tanga 2 marta tashlanadi. Kamida bir marta gerb tushish ehtimoli?","3/4","1/2","1/4","2/3","1 − 1/4 = 3/4."),
+   Q("Ikki zarda yig‘indi 7 bo‘lish ehtimoli qancha?","1/6","7/36","1/7","1/12","6 ta qulay natija: 6/36 = 1/6."),
+   Q("Tanga 100 marta tashlandi, 47 marta gerb tushdi. Gerbning nisbiy chastotasi?","0,47","0,53","47","4,7","47 / 100 = 0,47.")])
+ ])
+]}
+];
+
+/* ============ HOLAT ============ */
+const KEY="matematika-maydoni-v2";
+const S={xp:0,stars:{},best:{},tab:"home",grade:0,topic:0,arm:false};
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S.xp=o.xp|0;S.stars=o.stars||{};S.best=o.best||{};S.grade=Math.min(3,Math.max(0,o.g|0));}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({xp:S.xp,stars:S.stars,best:S.best,g:S.grade}));}catch(e){}}
+const $=s=>document.querySelector(s);
+const starsHTML=n=>"★".repeat(n)+"<i>"+"★".repeat(3-n)+"</i>";
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const lid=(g,t,s)=>g+"-"+t+"-"+s;
+const TP=()=>GRADES[S.grade].topics;
+
+/* ============ SAHIFALAR ============ */
+const ICONS={
+ home:'<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12 13 3l10 9v10a1 1 0 0 1-1 1h-6v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>',
+ book:'<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h7a2 2 0 0 1 2 2v16a2 2 0 0 0-2-2H4zM22 4h-7a2 2 0 0 0-2 2v16a2 2 0 0 1 2-2h7z"/></svg>',
+ game:'<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="7" width="22" height="13" rx="6"/><path d="M8 11v5M5.5 13.5h5"/><circle cx="17" cy="12" r="1" fill="currentColor"/><circle cx="20" cy="15" r="1" fill="currentColor"/></svg>',
+ flag:'<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 23V3M5 4h15l-3 5 3 5H5"/></svg>'
+};
+const TABS=[["home","Bosh sahifa"],["subjects","Fanlar"],["games","O‘yinlar"],["results","Natijalar"]];
+function renderNav(){
+  $("#nav").innerHTML=TABS.map(([k,n],i)=>`<button class="tab" data-act="tab" data-k="${k}" ${S.tab===k?'aria-current="page"':''}>${ICONS[["home","book","game","flag"][i]]}<span>${n}</span></button>`).join("");
+  $("#xp").textContent="⭐ "+S.xp;
+}
+const gradeChips=()=>`<div class="chips" role="group" aria-label="Sinflar">${GRADES.map((G,i)=>`<button class="chip" style="--c:#2f8f5b" data-act="grade" data-g="${i}" aria-pressed="${S.grade===i}">${G.name}</button>`).join("")}</div>`;
+const topicChips=()=>`<div class="chips sm" role="group" aria-label="Mavzular">${TP().map((T,i)=>`<button class="chip" style="--c:${T.color}" data-act="topic" data-t="${i}" aria-pressed="${S.topic===i}">${T.name}</button>`).join("")}</div>`;
+function sectionCard(ti,si){
+  const T=TP()[ti],L=T.sections[si],st=S.stars[lid(S.grade,ti,si)]||0;
+  return `<article class="card" style="--c:${T.color}"><div class="cin"><p class="kick">${S.grade+1}-sinf · ${T.name} · ${si+1}-bo‘lim</p><h3>${L.t}</h3><p class="meta">${L.d} · ${L.qs.length} ta savol <span class="st" aria-label="${st} yulduz">${starsHTML(st)}</span></p><div class="btns"><button class="btn" data-act="practice" data-t="${ti}" data-l="${si}">Mashq qilish</button><button class="btn ghost" data-act="duel" data-t="${ti}" data-l="${si}">Duel</button></div></div></article>`;
+}
+function gradeProgress(g){
+  let s=0,m=0;
+  GRADES[g].topics.forEach((T,ti)=>T.sections.forEach((_,si)=>{s+=S.stars[lid(g,ti,si)]||0;m+=3;}));
+  return {s,max:m,pct:Math.round(s/m*100)};
+}
+function renderView(){
+  const v=$("#view");$("#fab").style.display=(S.tab==="results"||S.tab==="home")?"none":"";
+  if(S.tab==="home"){
+    let s=0,m=0;GRADES.forEach((_,g)=>{const p=gradeProgress(g);s+=p.s;m+=p.max;});
+    const lvl=Math.floor(S.xp/100)+1,into=S.xp%100;
+    v.innerHTML=`<section class="hero"><h2>Salom! Mashqni boshlaymizmi?</h2><p>Sinfingizni tanlang, bo‘limdagi savollarga javob bering, yulduz va ball yig‘ing.</p><div class="pb" role="progressbar" aria-valuenow="${into}" aria-valuemin="0" aria-valuemax="100"><i style="width:${into}%"></i></div><small>${lvl}-daraja · keyingisigacha ${100-into} ball · ${s}/${m} yulduz</small></section>`+
+    GRADES.map((G,g)=>{const p=gradeProgress(g);return `<button class="tp" style="--c:#2f8f5b" data-act="gradego" data-g="${g}"><span class="dot">${g+1}</span><span class="tx"><b>${G.name}</b><br><small>${G.topics.map(T=>T.name).join(" · ")}</small><br><small>${p.s}/${p.max} yulduz</small><div class="pb2"><i style="width:${p.pct}%"></i></div></span></button>`}).join("");
+  }else if(S.tab==="subjects"){
+    const T=TP()[S.topic];
+    v.innerHTML=gradeChips()+topicChips()+`<p class="sub">${T.sections.length} ta bo‘lim · ${T.name}</p>`+T.sections.map((_,si)=>sectionCard(S.topic,si)).join("");
+  }else if(S.tab==="games"){
+    const n=GRADES[S.grade].name;
+    v.innerHTML=gradeChips()+`<div class="gcard" style="--c:#e0562c"><h3>Aralash blits</h3><p>${n} savollaridan 10 ta tasodifiy savol. Vaqt cheklanmagan, har javobdan keyin izoh chiqadi.</p><button class="btn wide" data-act="blitz">Boshlash</button></div>
+    <div class="gcard" style="--c:#7c3aed"><h3>Robot bilan duel</h3><p>${n} savollaridan 8 ta, har biriga 15 soniya. Tez va to‘g‘ri javob ko‘proq ball beradi. Robot ham o‘ynaydi.</p><button class="btn wide" data-act="blitzduel">Bellashish</button></div>
+    <p class="sub">Bitta bo‘lim bo‘yicha duel kerak bo‘lsa, “Fanlar” bo‘limida kartadagi Duel tugmasini bosing.</p>`;
+  }else{
+    v.innerHTML=gradeChips()+TP().map((T,ti)=>`<table class="tbl" style="--c:${T.color}"><caption>${T.name}</caption><thead><tr><th>Bo‘lim</th><th>Eng yaxshi</th><th>Yulduz</th></tr></thead><tbody>${T.sections.map((L,si)=>{const id=lid(S.grade,ti,si),b=S.best[id];return `<tr><td>${si+1}. ${L.t}</td><td>${b==null?"—":b+"%"}</td><td class="st">${starsHTML(S.stars[id]||0)}</td></tr>`}).join("")}</tbody></table>`).join("")+
+    `<button class="reset ${S.arm?"arm":""}" data-act="reset">${S.arm?"Ha, hamma natijalarni o‘chirish":"Hamma natijalarni o‘chirish"}</button>`;
+  }
+  renderNav();
+}
+
+/* ============ TEST MOTORI ============ */
+let G=null,TM=null;
+const DUEL_SEC=15,LET=["A","B","C","D"];
+function prep(it){const ord=shuffle([0,1,2,3]);return {q:it.q,o:ord.map(i=>it.o[i]),a:ord.indexOf(0),e:it.e};}
+function start(o){
+  G=Object.assign({qs:o.items.map(prep),i:0,ok:0,me:0,bot:0,locked:false},o);
+  $("#quiz").hidden=false;document.body.classList.add("noscroll");
+  $("#quiz").style.setProperty("--c",o.color);$("#quiz").scrollTop=0;
+  $("#qtitle").textContent=o.title+(o.mode==="duel"?" · Duel":"");
+  showQ();
+}
+function stopTimer(){if(TM){clearInterval(TM);TM=null;}}
+function showQ(){
+  const q=G.qs[G.i];G.locked=false;G.t0=Date.now();stopTimer();
+  $("#qbar").style.width=(G.i/G.qs.length*100)+"%";
+  $("#qcount").textContent=(G.i+1)+"/"+G.qs.length;
+  if(G.mode==="duel"){const ok=Math.random()<0.7,t=3+Math.random()*9;G.bq={ok,pts:ok?10+Math.ceil(DUEL_SEC-t):0};}
+  $("#qbody").innerHTML=(G.mode==="duel"?`<div class="score"><div><span class="v">Siz</span><br><b id="sme">${G.me}</b></div><span class="v">:</span><div class="r"><span class="v">Robot</span><br><b id="sbot">${G.bot}</b></div></div><div class="timer"><i id="tbar"></i></div>`:"")+
+  `<div class="qcard"><h2>${q.q}</h2></div><div class="opts">${q.o.map((x,i)=>`<button class="opt" data-act="pick" data-i="${i}"><span class="l">${LET[i]}</span><span>${x}</span></button>`).join("")}</div><div id="fb"></div>`;
+  if(G.mode==="duel"){
+    TM=setInterval(()=>{const left=DUEL_SEC-(Date.now()-G.t0)/1000,b=$("#tbar");
+      if(b)b.style.width=Math.max(0,left/DUEL_SEC*100)+"%";
+      if(left<=0)pick(-1);},100);
+  }
+}
+function pick(i){
+  if(!G||G.locked)return;G.locked=true;stopTimer();
+  const q=G.qs[G.i],good=i===q.a,left=Math.max(0,DUEL_SEC-(Date.now()-G.t0)/1000);
+  if(good)G.ok++;
+  document.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add("ok");else if(k===i)b.classList.add("bad");});
+  let botLine="";
+  if(G.mode==="duel"){
+    if(good)G.me+=10+Math.ceil(left);G.bot+=G.bq.pts;
+    $("#sme").textContent=G.me;$("#sbot").textContent=G.bot;
+    botLine=`<p class="bot">Robot: ${G.bq.ok?"to‘g‘ri javob berdi, +"+G.bq.pts:"xato qildi, +0"}${good?" · Siz: +"+(10+Math.ceil(left)):""}</p>`;
+  }
+  const last=G.i===G.qs.length-1;
+  $("#fb").innerHTML=`<div class="fb ${good?"good":"miss"} pop"><h3>${good?"To‘g‘ri!":(i<0?"Vaqt tugadi":"Xato")}</h3><p>${q.e}</p>${botLine}</div><div class="nextrow"><button class="btn wide" data-act="next">${last?"Natijani ko‘rish":"Keyingisi"}</button></div>`;
+  $("#fb").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function next(){if(!G)return;G.i++;G.i>=G.qs.length?finish():showQ();}
+function finish(){
+  stopTimer();
+  const n=G.qs.length,pct=Math.round(G.ok/n*100);
+  $("#qbar").style.width="100%";$("#qcount").textContent=n+"/"+n;
+  let html;
+  if(G.mode==="duel"){
+    const win=G.me>G.bot,draw=G.me===G.bot,gain=G.ok*3+(win?20:0);
+    S.xp+=gain;save();
+    html=`<div class="res pop"><div class="big">${win?"🏆":draw?"🤝":"🤖"}</div><h2>${win?"Siz yutdingiz!":draw?"Durang!":"Robot yutdi"}</h2><p>Siz ${G.me} : ${G.bot} Robot</p><p>${G.ok}/${n} ta to‘g‘ri javob · +${gain} ball</p><div class="row"><button class="btn" data-act="again">Qayta bellashish</button><button class="btn ghost" data-act="close">Yopish</button></div></div>`;
+  }else{
+    const st=pct>=90?3:pct>=70?2:pct>=40?1:0,gain=G.ok*5+(st===3?10:0);
+    S.xp+=gain;
+    if(G.id){S.stars[G.id]=Math.max(S.stars[G.id]||0,st);S.best[G.id]=Math.max(S.best[G.id]||0,pct);}
+    save();
+    const msg=st===3?"Ajoyib natija!":st===2?"Juda yaxshi!":st===1?"Yomon emas, yana urinib ko‘ring.":"Izohlarni o‘qib, qayta urinib ko‘ring.";
+    html=`<div class="res pop"><div class="big">${starsHTML(st)}</div><h2>${msg}</h2><p>${G.ok}/${n} ta to‘g‘ri javob (${pct}%)</p><p>+${gain} ball</p><div class="row"><button class="btn" data-act="again">Qayta urinish</button><button class="btn ghost" data-act="close">Yopish</button></div></div>`;
+  }
+  $("#qbody").innerHTML=html;$("#quiz").scrollTop=0;
+}
+function closeQuiz(){stopTimer();G=null;$("#quiz").hidden=true;document.body.classList.remove("noscroll");renderView();}
+function gradeQs(){const a=[];TP().forEach(T=>T.sections.forEach(L=>L.qs.forEach(q=>a.push(q))));return a;}
+
+/* ============ HODISALAR ============ */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const a=b.dataset.act,t=+b.dataset.t,l=+b.dataset.l,g=+b.dataset.g;
+  if(a!=="reset"&&S.arm){S.arm=false;}
+  const gn=GRADES[S.grade].name;
+  if(a==="tab"){S.tab=b.dataset.k;renderView();window.scrollTo(0,0);}
+  else if(a==="grade"){S.grade=g;S.topic=0;save();renderView();}
+  else if(a==="gradego"){S.grade=g;S.topic=0;S.tab="subjects";save();renderView();window.scrollTo(0,0);}
+  else if(a==="topic"){S.topic=t;renderView();}
+  else if(a==="practice"){const T=TP()[t],L=T.sections[l];start({title:gn+" · "+L.t,items:L.qs,mode:"practice",color:T.color,id:lid(S.grade,t,l)});}
+  else if(a==="duel"){const T=TP()[t],L=T.sections[l];start({title:gn+" · "+L.t,items:shuffle(L.qs).slice(0,8),mode:"duel",color:T.color,id:null});}
+  else if(a==="blitz"){start({title:gn+" · Aralash blits",items:shuffle(gradeQs()).slice(0,10),mode:"practice",color:"#e0562c",id:null});}
+  else if(a==="blitzduel"){start({title:gn+" · Aralash",items:shuffle(gradeQs()).slice(0,8),mode:"duel",color:"#7c3aed",id:null});}
+  else if(a==="pick"){pick(+b.dataset.i);}
+  else if(a==="next"){next();}
+  else if(a==="close"){closeQuiz();}
+  else if(a==="again"){
+    const o=G;
+    if(o.mode==="duel"){start({title:o.title.replace(" · Duel",""),items:shuffle(o.items),mode:"duel",color:o.color,id:o.id});}
+    else start({title:o.title,items:o.items,mode:"practice",color:o.color,id:o.id});
+  }
+  else if(a==="reset"){
+    if(S.arm){S.xp=0;S.stars={};S.best={};S.arm=false;save();}else S.arm=true;
+    renderView();
+  }
+});
+document.addEventListener("keydown",e=>{
+  if($("#quiz").hidden)return;
+  if(e.key==="Escape"){closeQuiz();return;}
+  if(G&&!G.locked&&/^[1-4]$/.test(e.key)){pick(+e.key-1);}
+  else if(G&&G.locked&&e.key==="Enter"&&document.activeElement.tagName!=="BUTTON"){next();}
+});
+
+load();renderView();
+</script>
+</body>
+</html>
