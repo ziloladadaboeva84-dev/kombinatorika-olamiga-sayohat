@@ -4,8 +4,6 @@
 
 👉 **Ochish:** https://ziloladadaboeva84-dev.github.io/kombinatorika-olamiga-sayohat/
 
-![Ilova ko'rinishi](screenshot.jpg)
-
 ## Nimalar bor
 
 - **3 mavzu:** To'plamlar, Kombinatorika (o'rin almashtirish, o'rinlash, guruhlash), Ehtimollar
